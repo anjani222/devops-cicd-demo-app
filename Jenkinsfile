@@ -30,5 +30,15 @@ pipeline {
                 }
             }
         }
+
+        stage('Deploy Application') {
+    steps {
+        sh '''
+            docker pull hianjanijha/devops-cicd-demo-app:latest
+            docker rm -f devops-cicd-container || true
+            docker run -d -p 8081:8080 --name devops-cicd-container hianjanijha/devops-cicd-demo-app:latest
+        '''
+    }
+}
     }
 }
